@@ -1,7 +1,7 @@
 :root {
-    --main-color: #35FF71;
+    --main-color: #00ff66;
     --secondary-color: #fcffce;
-    --background-color: #13131b;
+    --background-color: #1E1E1E;
 }
 
 * {
@@ -15,3 +15,306 @@ body {
     background: var(--background-color);
 }
 
+@scope (.menu) {
+    @property --nav-gap {
+        syntax: "<length> | <percentage>";
+        inherits: true;
+        initial-value: 5px;
+    }
+
+    & {
+        --nav-gap: 5px;
+        --animation-duration: .35s;
+        --button-size: 50px;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+    
+    .menu__content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+    }
+
+    
+    .logo-container {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+
+        .text-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6rem;
+            justify-content: center;
+            margin-top: .7rem;
+        }
+
+        span {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-left: 10px;
+            color: var(--main-color)
+        }
+
+        span:nth-of-type(2) {
+            color: #fff;
+            font-weight: 400;
+            font-size: .7rem;
+        }
+
+        img {
+            height: 5.5rem;
+        }
+    }
+
+    .hover-bubble {
+        position: absolute;
+        position-anchor: --ul;
+        background: linear-gradient(0, #2d2d2d, #3f3f3f);
+        box-shadow: inset 0 2px 5px #616161;
+        top: anchor(top);
+        bottom: anchor(bottom);
+        left: calc(anchor(left) + var(--nav-gap));
+        right: calc(anchor(right) + var(--nav-gap));
+        z-index: -2;
+        border-radius: 20rem;
+        transition: left var(--animation-duration) cubic-bezier(.34, 1.2, .64, 1), right .35s cubic-bezier(.34, 1.2, .64, 1), opacity .2s;
+    }
+
+    .active-bubble {
+        position: absolute;
+        background: linear-gradient(0, var(--main-color), color-mix(in srgb, var(--main-color) 100%, #000 30%));
+        box-shadow: inset 0 2px 10px #acffc1;
+        z-index: -1;
+        position-anchor: --active;
+        top: anchor(top);
+        bottom: anchor(bottom);
+        left: calc(anchor(left) + var(--nav-gap));
+        right: calc(anchor(right) + var(--nav-gap));
+        border-radius: 20rem;
+        transition: left var(--animation-duration) cubic-bezier(.34, 1.2, .64, 1), right .35s cubic-bezier(.34, 1.2, .64, 1);
+    }
+
+    ul {
+        position: relative;
+        anchor-name: --ul;
+        list-style: none;
+        display: flex;
+        border-radius: 20rem;
+        text-align: center;
+        margin-right: 10px;
+
+        &::after {
+            position: absolute;
+            content: "";
+            background-color: #1f1f1f;
+            z-index: -3;
+            top: -5px;
+            right: calc(-5px + var(--nav-gap));
+            left: calc(-5px + var(--nav-gap));
+            bottom: -5px;
+            border-radius: 20rem;
+            box-shadow: 0 0 10px #000;
+        }
+        
+        &::before {
+            position: absolute;
+            content: "";
+            background: linear-gradient(0, #464646, #777777);
+            z-index: -4;
+            top: -8px;
+            right: calc(-8px + var(--nav-gap));
+            left: calc(-8px + var(--nav-gap));
+            bottom: -8px;
+            box-shadow: inset 0 1px 1px #949494;
+            border-radius: 20rem;
+        }
+
+        li {
+            z-index: 1;
+            anchor-name: none;
+            color: #fff;
+            font-weight: 600;
+
+            &:hover a {
+                anchor-name: --hover;
+            }
+            
+            &.active a {
+                anchor-name: --active;
+                color: #005a0f;
+            }
+
+            &:hover.active a {
+                anchor-name: --active, --hover;
+            }
+            
+            &.active {
+                anchor-name: --li;
+            }
+
+            & > a {
+                height: 100%;
+                color: inherit;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: clamp(.5rem, 3vh, 1rem) clamp(1rem, calc(2vh + 2vw), 2rem);
+                text-decoration: none;
+                font-weight: inherit;
+                transition: color var(--animation-duration);
+
+                .a__icon, .a__text {
+                    display: inline-block;
+                }
+                
+                .arrow {
+                    display: none;
+                }
+            }
+
+        }
+
+        &:has(li:hover) ~ .hover-bubble  {
+            position-anchor: --hover;
+        }
+    }
+    
+
+    /* RESPONSIVE */
+    button {
+        display: none;
+        background-color: var(--main-color);
+        border: none;
+        width: var(--button-size);
+        height: var(--button-size);
+        cursor: pointer;
+        border-radius: 7px;
+        anchor-name: --menu-button;
+    }
+    
+    @media screen and (max-width: 1200px) {
+        .menu__ul .a__icon {
+            display: none;
+        }
+        & ul li.active .a__icon {
+            display: inline-block;
+        }
+    }
+
+    @media screen and (max-width: 1000px) {
+        & .menu__ul .a__icon {
+            display: inline-block;
+        }
+
+        .menu__ul .a__text {
+            display: none;
+        }
+
+        & li.active .a__text {
+            display: inline-block;
+        }
+    }
+
+    @media screen and (max-width: 800px) {
+        & .menu__ul a .a__text {
+            display: none;
+        }
+    }
+
+    @media screen and (max-width: 650px) {
+        & .menu__ul a .a__text {
+            display: inline-block;
+        }
+
+        & {
+            --nav-gap: 0;
+        }
+        
+        & ul {
+            border-radius: 0;
+            width: 100dvw;
+            height: auto;
+            position: absolute;
+            left: 0;
+            top: 100px;
+            flex-direction: column;
+            transition: opacity .3s ease;
+            opacity: 0;
+            pointer-events: none;
+            
+            li {
+                display: flex;
+                flex-direction: row;
+                width: 100%;
+                text-align: start;
+                justify-content: center;
+                align-items: center;
+                
+                a {
+                    width: 100%;
+
+                    span {
+                        color: inherit;
+                        user-select: none;
+                        display: inline-block;
+                    }
+                }
+            }
+
+            &::after, &::before, & ~ .hover-bubble {
+                display: none;
+            }
+
+            & ~ .active-bubble {
+                border-radius: 1rem;
+                position-anchor: --li;
+                transition: top .35s, bottom .35s, opacity .35s;
+            }
+
+            &:not(.open) ~ .active-bubble {
+                opacity: 0;
+            }
+        }
+
+        & ul.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        & button {
+            display: flex;
+            justify-content: center;
+            align-items: center;    
+        }
+    }
+
+    @keyframes fade {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+}
+
+h1 {
+    color: var(--main-color);
+    white-space: pre;
+    text-transform: uppercase;
+    font-size: 20rem;
+    text-align: center;
+}
+
+h1 span {
+    background: var(--main-color);
+    color: var(--background-color);
+    padding: 0 100px;
+}
