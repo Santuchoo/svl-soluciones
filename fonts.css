@@ -4,3 +4,10 @@
     font-style: normal;
     font-weight: 100 900;
 }
+
+@font-face {
+    font-family: "Unbounded";
+    src: url('fonts/Unbounded-VariableFont_wght.ttf'), format("truetype");
+    font-style: normal;
+    font-weight: 200 900;
+}
