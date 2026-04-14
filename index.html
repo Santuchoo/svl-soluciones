@@ -20,31 +20,58 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="menu" style="position: sticky;top: 0;z-index: 100;">
-        <div class="logo-container"><img src="logo.png" alt="Svl Soluciones logo" style="color:white">
-            <div class="text-container">
-                <span>SVL</span><span>simplemente soluciones.</span>
+    <header>
+        <nav class="menu">
+            <div class="logo-container"><img src="logo.png" alt="Svl Soluciones logo" style="color:white">
+                <div class="text-container">
+                    <span>SVL</span><span>simplemente soluciones.</span>
+                </div>
+            </div>
+            
+            <div class="navbar-container">
+                <ul class="menu__ul">
+                    <li class="menu__li active"><a href="#home" class="menu__a"><span class="material-symbols-outlined a__icon">home</span><span class="a__text">Inicio</span><span class="material-symbols-outlined arrow">start</span></a></li>
+                    <li class="menu__li"><a href="#services" class="menu__a"><span class="material-symbols-outlined a__icon">build</span><span class="a__text">Servicios</span><span class="material-symbols-outlined arrow">start</span></a></li>
+                    <li class="menu__li"><a href="#process" class="menu__a"><span class="material-symbols-outlined a__icon">autorenew</span><span class="a__text">Proceso</span><span class="material-symbols-outlined arrow">start</span></a></li>
+                    <li class="menu__li"><a href="#about-us" class="menu__a"><span class="material-symbols-outlined a__icon">person_pin</span><span class="a__text">Nosotros</span><span class="material-symbols-outlined arrow">start</span></a></li>
+                    <li class="menu__li"><a href="#contact" class="menu__a"><span class="material-symbols-outlined a__icon">chat</span><span class="a__text">Contacto</span><span class="material-symbols-outlined arrow">start</span></a></li>
+                </ul>
+                <button id="menu-button"><span class="material-symbols-outlined">menu</span></button>
+
+                <div class="hover-bubble"></div>
+                <div class="active-bubble"></div>
+            </div>
+        </nav>
+    </header>
+    <section id="home">
+        <img src="img/home-gradient.png" class="gradient" alt="círculo gradiente con tonos verde">
+        <div class="content">
+            <header class="title">
+                <h1>SVL<span class="highlight">SOLUCIONES</span></h1>
+                <div class="available">
+                    <div class="dot"></div>
+                    <span class="text">Disponible</span>
+                </div>
+            </header>
+            <div class="bottom">
+                <div class="slogan">
+                    <p class="text">Creamos lo que tu proyecto necesita para avanzar.</p>
+                </div>
+                <div class="button-wrapper">
+                    <a class="contact-btn" href="#contact">Contacto<span class="material-symbols-outlined icon">arrow_outward</span></a>
+                </div>
             </div>
         </div>
-        
-        <div class="navbar-container">
-            <ul class="menu__ul">
-                <li class="menu__li active"><a href="#home" class="menu__a"><span class="material-symbols-outlined a__icon">home</span><span class="a__text">Inicio</span><span class="material-symbols-outlined arrow">start</span></a></li>
-                <li class="menu__li"><a href="#services" class="menu__a"><span class="material-symbols-outlined a__icon">build</span><span class="a__text">Servicios</span><span class="material-symbols-outlined arrow">start</span></a></li>
-                <li class="menu__li"><a href="#process" class="menu__a"><span class="material-symbols-outlined a__icon">autorenew</span><span class="a__text">Proceso</span><span class="material-symbols-outlined arrow">start</span></a></li>
-                <li class="menu__li"><a href="#about-us" class="menu__a"><span class="material-symbols-outlined a__icon">person_pin</span><span class="a__text">Nosotros</span><span class="material-symbols-outlined arrow">start</span></a></li>
-                <li class="menu__li"><a href="#contact" class="menu__a"><span class="material-symbols-outlined a__icon">chat</span><span class="a__text">Contacto</span><span class="material-symbols-outlined arrow">start</span></a></li>
-            </ul>
-            <button id="menu-button"><span class="material-symbols-outlined">menu</span></button>
-
-            <div class="hover-bubble"></div>
-            <div class="active-bubble"></div>
-        </div>
-    </nav>
-    <section id="home" style="min-height: 100vh;">
-
-    </section> <!--REMOVE ME-->
+        <a class="home-arrow material-symbols-outlined" href="#services">keyboard_arrow_down</a>
+    </section>
     <main id="services">
+        <div class="cadtobim">
+            <img src="img/services-glow.png" alt="efecto de glow verde">
+            <div class="text-container">
+                <p>CAD TO BIM</p>
+                <p>CAD TO BIM</p>
+            </div>
+        </div>
         <article class="services__cad">
             <h2>CAD</h2>
             <div class="svg-container">
@@ -57,6 +84,8 @@
     </main>
     <div class="padding" style="height: 250vh;"></div> <!--REMOVE ME-->
     <section id="process"></section>
+    <section id="about-us"></section>
+    <section id="contact"></section>
     <script src="https://cloudflare.com"></script>
     <script src="https://cloudflare.com"></script>
     <script src="script.js"></script>
