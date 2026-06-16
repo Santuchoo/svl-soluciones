@@ -6,11 +6,10 @@ function ContactBtn() {
   const { ref, handleMouseMove, handleMouseLeave } = use3DTilt(8);
   const { glow } = useGlow(7000)
 
-  //TODO: replace a -> button
   return (
     <a
       className={`contact-btn ${glow ? 'glow' : ''}`}
-      href="#contact"
+      href='#contact'
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -22,8 +21,14 @@ function ContactBtn() {
 
 export function Home() {
   return (
-    <section id="home">
-      <img src={gradientCircle} className="gradient" alt="círculo gradiente con tonos verde" />
+    <section 
+      id="home"
+    >
+      
+      <img
+        src={gradientCircle}
+        className="gradient"
+        alt="círculo gradiente con tonos verde" />
       <div className="content">
         <header className="title">
           <h1>SVL<span className="highlight">SOLUCIONES</span></h1>
@@ -42,6 +47,7 @@ export function Home() {
         </div>
       </div>
       <a className="home-arrow material-symbols-outlined" href="#services">keyboard_arrow_down</a>
+    
     </section>
   )
 }

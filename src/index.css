@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 :root {
   --main-color: #00ff66;
   --secondary-color: #fcffce;
@@ -258,9 +256,6 @@ body {
         transition: opacity .3s ease;
         opacity: 0;
         pointer-events: none;
-        background: linear-gradient(0, #2d2d2d, #3f3f3f);
-        box-shadow: inset 0 2px 5px #616161;
-        border-radius: 1rem;
 
         li {
           display: flex;
@@ -269,13 +264,6 @@ body {
           text-align: start;
           justify-content: center;
           align-items: center;
-          background: transparent;
-          border-radius: 1rem;
-          
-          &.active {
-            background: linear-gradient(0, var(--main-color), color-mix(in srgb, var(--main-color) 100%, #000 30%));
-            box-shadow: inset 0 2px 10px #acffc1;
-          }
 
           a {
             width: 100%;
@@ -292,6 +280,12 @@ body {
         &::before,
         &~.hover-bubble {
           display: none;
+        }
+
+        &~.active-bubble {
+          border-radius: 1rem;
+          position-anchor: --li;
+          transition: top .35s, bottom .35s, opacity .35s;
         }
 
         &:not(.open)~.active-bubble {
@@ -555,6 +549,18 @@ body {
     margin-bottom: 300dvh;
     display: flex;
     top: 0;
+
+    &.phase--cad {
+      background-color: red;
+    }
+
+    &.phase--transition {
+      background-color: rgba(0, 0, 255, 0.103);
+    }
+
+    &.phase--bim {
+      background-color: rgba(0, 128, 0, 0.397);
+    }
   }
 
   .cadtobim {
@@ -703,6 +709,8 @@ body {
 
       border-radius: 32px;
       overflow: hidden;
+
+
 
       .label {
         background: rgba(110, 0, 0, 0.507);

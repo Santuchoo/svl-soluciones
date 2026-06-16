@@ -286,14 +286,16 @@ function App() {
   return (
     <>
       <Header />
-      <Home />
 
-      <section id="services">
+      <main>
+        <Home />
+        <section id="services"></section>
+        <section id="process"></section>
+        <section id="about-us"></section>
+        <section id="contact"></section>
+      </main>
 
-      </section>
-      <section id="process"></section>
-      <section id="about-us"></section>
-      <section id="contact"></section>
+      <footer></footer>
     </>
   )
 }

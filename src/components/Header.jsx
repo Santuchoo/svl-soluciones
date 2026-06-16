@@ -19,7 +19,7 @@ function Menu({ activeItem, handleMenuClick, handleBurgerMenuClick, menuOpen }) 
             className={`menu__li ${activeItem === index ? "active" : ""}`}
             onClick={() => handleMenuClick(index)}
           >
-            <a href={`#${obj.id}`} className='menu__a'>
+            <a href={`#${obj.id}`} className='menu__a contact-btn'>
               <span className='material-symbols-outlined a__icon'>
                 {obj.icon}
               </span>
