@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+form {
+  background-color: #ffffff0a;
+  backdrop-filter: saturate(2) blur(20px);
+  box-shadow: inset -1px 0 #ffffff65,
+    inset 1px 0 #ffffff28;
+}
+
+input,
+select,
+textarea {
+  position: relative;
+  font-size: 2rem;
+  padding-inline: 20px;
+  padding-block: 10px;
+  @apply rounded-3xl;
+}
+
+input:not([type='submit']),
+select,
+textarea {
+  @apply bg-[#333] text-white
+}
+
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #888 transparent;
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 999px;
+  }
+}
+
+input[type="submit"]:hover::before {
+  animation: translateGlow var(--glowing-animation-duration) ease both;
+}
+
+input[type="submit"]::before {
+  position: absolute;
+  content: '';
+  background-color: #9fffbcaf;
+  filter: blur(8px);
+  top: -30px;
+  left: -100%;
+  height: 200%;
+  width: 30px;
+  rotate: -30deg;
+}
+
+@keyframes translateGlow {
+  from {
+    left: -100%
+  }
+
+  to {
+    left: 120%;
+  }
+
+}

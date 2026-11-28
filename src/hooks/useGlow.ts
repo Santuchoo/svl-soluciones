@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export function useGlow(ms) {
+export function useGlow(ms: number) {
   const [glow, setGlow] = useState(true);
   
   useEffect(() => {

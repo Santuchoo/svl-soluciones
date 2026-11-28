@@ -1,7 +1,13 @@
 // import servicesGlow from './assets/img/services-glow.png'
 // import xIcon from './assets/svg/x_icon.svg'
-import { Header } from './components/Header'
-import { Home } from './components/Home'
+import { useState } from 'react'
+import { Header } from './components/Header/Header.js'
+import { Home } from './components/Home/Home.js'
+import { Services } from './components/Services/Services.js'
+import { Process } from './components/Process/Process.js'
+import { AboutUs } from './components/About us/AboutUs.js'
+import { Contact } from './components/Contact/Contact.js'
+import { useBottomToTopAnimation } from './hooks/useBottomToTopAnimation.js'
 
 //TODO: IMPROVE ANIMATIONS
 /* <section className="phase phase--cad">
@@ -283,16 +289,20 @@ import { Home } from './components/Home'
 </section> */
 
 function App() {
+  const [activeSection, setActiveSection] = useState('home')
+  useBottomToTopAnimation()
+
   return (
     <>
-      <Header />
+      <Header activeSection={activeSection} />
 
-      <main>
-        <Home />
-        <section id="services"></section>
-        <section id="process"></section>
-        <section id="about-us"></section>
-        <section id="contact"></section>
+      <main className='flex flex-col'>
+        <Home setActiveSection={setActiveSection} />
+        <Services setActiveSection={setActiveSection} />
+        <img src="assets/img/section-separator.png" alt="" className='animation-from-bottom-to-top -my-20 h-60 opacity-80' />
+        <Process setActiveSection={setActiveSection} />
+        <AboutUs setActiveSection={setActiveSection} />
+        <Contact setActiveSection={setActiveSection} />
       </main>
 
       <footer></footer>

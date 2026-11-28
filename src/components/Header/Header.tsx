@@ -1,5 +1,17 @@
 import { useState } from 'react'
-import logo from '../assets/img/logo.png'
+import './header.css'
+
+interface MenuProps {
+  activeItem: number
+  activeSection: string
+  handleBurgerMenuClick: () => void
+  handleMenuClick: (index: number) => void
+  menuOpen: boolean
+}
+
+interface HeaderProps {
+  activeSection: string
+}
 
 const menuContent = [
   { id: 'home', icon: 'home', text: 'Inicio' },
@@ -9,15 +21,14 @@ const menuContent = [
   { id: 'contact', icon: 'chat', text: 'Contacto' },
 ]
 
-function Menu({ activeItem, handleMenuClick, handleBurgerMenuClick, menuOpen }) {
+function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
   return (
     <>
       <ul className={`menu__ul ${menuOpen ? "open" : ""}`}>
         {menuContent.map((obj, index) => (
           <li
             key={index}
-            className={`menu__li ${activeItem === index ? "active" : ""}`}
-            onClick={() => handleMenuClick(index)}
+            className={`menu__li ${activeSection === obj.id ? "active" : ""}`}
           >
             <a href={`#${obj.id}`} className='menu__a contact-btn'>
               <span className='material-symbols-outlined a__icon'>
@@ -42,11 +53,11 @@ function Menu({ activeItem, handleMenuClick, handleBurgerMenuClick, menuOpen }) 
   )
 }
 
-export function Header() {
+export function Header({ activeSection }: HeaderProps) {
   const [activeItem, setActiveItem] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  function handleMenuClick(index) {
+  function handleMenuClick(index: number) {
     setActiveItem(index);
 
     setTimeout(() => {
@@ -62,7 +73,7 @@ export function Header() {
     <header id="header">
       <nav className="menu">
         <div className="logo-container">
-          <img src={logo} alt="Svl Soluciones logo" className='text-white' />
+          <img src='assets/img/logo.png' alt="Svl Soluciones logo" className='text-white' />
           <div className="text-container">
             <span>SVL</span><span>simplemente soluciones.</span>
           </div>
@@ -74,6 +85,7 @@ export function Header() {
             menuOpen={menuOpen}
             handleMenuClick={handleMenuClick}
             handleBurgerMenuClick={handleBurgerMenuClick}
+            activeSection={activeSection}
           />
         </div>
       </nav>

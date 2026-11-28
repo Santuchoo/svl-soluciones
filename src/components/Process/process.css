@@ -1,0 +1,4 @@
+/* Enable smooth transitions for fit-content and auto properties */
+:root {
+  interpolate-size: allow-keywords;
+}

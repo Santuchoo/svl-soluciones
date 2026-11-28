@@ -1,10 +1,11 @@
-import { useRef } from "react";
+import { useRef } from 'react'
+import type { MouseEvent } from 'react'
 
-export function use3DTilt(maxRotate = 10) {
-  const ref = useRef(null);
+export function use3DTilt<T extends HTMLElement>(maxRotate = 10) {
+  const ref = useRef<T>(null)
 
-  function handleMouseMove(e) {
-    const el = ref.current;
+  function handleMouseMove(e: MouseEvent<T>) {
+    const el = ref.current
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
@@ -26,7 +27,7 @@ export function use3DTilt(maxRotate = 10) {
   }
 
   function handleMouseLeave() {
-    const el = ref.current;
+    const el = ref.current
     if (!el) return;
 
     el.style.transform = `

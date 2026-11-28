@@ -1,9 +1,11 @@
-import gradientCircle from '../assets/img/home-gradient.png'
-import { use3DTilt } from "../hooks/use3DTilt";
-import { useGlow } from '../hooks/useGlow';
+import { use3DTilt } from "../../hooks/use3DTilt.js";
+import { useGlow } from '../../hooks/useGlow.js';
+import './home.css'
+import { useSectionView } from '../../hooks/useSectionView.js'
+import type { SectionProps } from '../../types.d.ts'
 
 function ContactBtn() {
-  const { ref, handleMouseMove, handleMouseLeave } = use3DTilt(8);
+  const { ref, handleMouseMove, handleMouseLeave } = use3DTilt<HTMLAnchorElement>(8);
   const { glow } = useGlow(7000)
 
   return (
@@ -19,25 +21,28 @@ function ContactBtn() {
   )
 }
 
-export function Home() {
+export function Home({ setActiveSection }: SectionProps) {
+  const ref = useSectionView('home', setActiveSection)
+
   return (
     <section 
       id="home"
+      ref={ref}
     >
       
       <img
-        src={gradientCircle}
+        src='assets/img/home-gradient.png'
         className="gradient"
         alt="círculo gradiente con tonos verde" />
       <div className="content">
-        <header className="title">
+        <header className="title animation-from-bottom-to-top">
           <h1>SVL<span className="highlight">SOLUCIONES</span></h1>
           <div className="available">
             <div className="dot"></div>
             <span className="text">Disponible</span>
           </div>
         </header>
-        <div className="bottom">
+        <div className="bottom animation-from-bottom-to-top">
           <div className="slogan">
             <p className="text">Creamos lo que tu proyecto necesita para avanzar.</p>
           </div>
