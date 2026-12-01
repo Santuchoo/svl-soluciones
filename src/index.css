@@ -1,11 +1,52 @@
 @import "tailwindcss";
 @import 'tailwind-animations';
 
+.material-symbols-outlined {
+  display: revert-layer;
+}
+
 @theme {
   --color-main: #00ff66;
   --color-custom-gray: #222;
   --color-custom-white: #fffccf;
-  --font-main: 'Unbounded'
+  --font-main: 'Unbounded';
+  --animate-mask-reveal: mask-reveal 5s cubic-bezier(0.76, 0, 0.24, 1) both;
+  --animate-slogan-intro: slogan-intro 5s ease both;
+
+  @keyframes mask-reveal {
+    0% {
+      transform: translateY(100%);
+    }
+
+    15%,
+    85% {
+      transform: translateY(0);
+    }
+
+    100% {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes slogan-intro {
+
+    0%,
+    8% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    22%,
+    85% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(-100%);
+    }
+  }
 }
 
 :root {
@@ -303,6 +344,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animation-from-bottom-to-top,
   .animation-from-bottom-to-top.animation-visible {
     animation: none;

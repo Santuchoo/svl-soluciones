@@ -3,6 +3,7 @@ import { useGlow } from '../../hooks/useGlow.js';
 import './home.css'
 import { useSectionView } from '../../hooks/useSectionView.js'
 import type { SectionProps } from '../../types.d.ts'
+import { useHomeDescription } from "../../hooks/useHomeDescription.js";
 
 function ContactBtn() {
   const { ref, handleMouseMove, handleMouseLeave } = use3DTilt<HTMLAnchorElement>(8);
@@ -23,13 +24,14 @@ function ContactBtn() {
 
 export function Home({ setActiveSection }: SectionProps) {
   const ref = useSectionView('home', setActiveSection)
+  const { phrases, index, nextPhrase } = useHomeDescription()
 
   return (
-    <section 
+    <section
       id="home"
       ref={ref}
     >
-      
+
       <img
         src='assets/img/home-gradient.png'
         className="gradient"
@@ -42,17 +44,23 @@ export function Home({ setActiveSection }: SectionProps) {
             <span className="text">Disponible</span>
           </div>
         </header>
-        <div className="bottom animation-from-bottom-to-top">
-          <div className="slogan">
-            <p className="text">Creamos lo que tu proyecto necesita para avanzar.</p>
-          </div>
-          <div className="button-wrapper">
+        <footer className="bottom animation-from-bottom-to-top">
+          <article className="slogan overflow-hidden">
+            <p
+              onAnimationEnd={nextPhrase}
+              key={index}
+              className={`
+                ${index === 0 ? 'animate-slogan-intro' : 'animate-mask-reveal'}
+                text motion-reduce:animate-none`}
+            >{phrases[index % phrases.length]}</p>
+          </article>
+          <div className="button-wrapper flex ">
             <ContactBtn />
           </div>
-        </div>
+        </footer>
       </div>
       <a className="home-arrow material-symbols-outlined" href="#services">keyboard_arrow_down</a>
-    
+
     </section>
   )
 }

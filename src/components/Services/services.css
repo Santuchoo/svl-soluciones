@@ -1,8 +1,10 @@
-@scope (#services) {
-  .card {
-    background-color: #ffffff0a;
-    backdrop-filter: saturate(2) blur(20px);
-    box-shadow: inset -1px 0 #ffffff65,
-      inset 1px 0 #ffffff28;
+@layer components {
+  @scope (#services) {
+    .card {
+      background-color: #ffffff0a;
+      backdrop-filter: saturate(2) blur(20px);
+      box-shadow: inset -1px 0 #ffffff65,
+        inset 1px 0 #ffffff28;
+    }
   }
 }

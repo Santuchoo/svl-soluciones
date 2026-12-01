@@ -26,6 +26,7 @@ interface CardProps {
   img: string
   size: string
   title: string
+  description: string
 }
 
 function Characteristics({ characteristics, position, color, icon, size }: CharacteristicsProps) {
@@ -50,7 +51,7 @@ function Characteristics({ characteristics, position, color, icon, size }: Chara
   )
 }
 
-function Card({ title, characteristics, img, color, icon, size }: CardProps) {
+function Card({ title, characteristics, description, img, color, icon, size }: CardProps) {
   const [hover, setHover] = useState(false)
   const [position, setPosition] = useState<Position | null>(null)
   const { ref, handleMouseMove, handleMouseLeave: handle3dLeave } = use3DTilt<HTMLDivElement>(3);
@@ -81,13 +82,14 @@ function Card({ title, characteristics, img, color, icon, size }: CardProps) {
     <article className='animation-from-bottom-to-top text-custom-white cursor-none relative'>
       <div ref={ref} className={`card rounded-3xl min-h-150 w-100 p-2 flex flex-col gap-2 transition-transform ease-in-out not-hover:duration-500 hover:duration-75 transform-3d`} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} onMouseMove={handleMove}>
         <header className='absolute bottom-5 left-5 z-20'>
-          <h3 className='text-center text-6xl'>{title}</h3>
+          <h3 className='text-left text-6xl'>{title}</h3>
+          <p className='opacity-70 mt-2'>{description}</p>
         </header>
-        <div className="img-container">
-          <img src={img} />
-        <div className='absolute bottom-0 left-0 bg-linear-to-t from-black/50 to-transparent w-full h-100 z-10 rounded-3xl' />
+        <div className="img-container flex items-center justify-center">
+          <img src={img} className='object-cover max-h-140' />
+          <div className='absolute bottom-0 left-0 bg-linear-to-t from-black/80 to-transparent w-full h-100 z-10 rounded-3xl' />
         </div>
-        
+
       </div>
       <Characteristics
         size={size}
@@ -120,6 +122,7 @@ export function Services({ setActiveSection }: SectionProps) {
         icon='assets/svg/x_icon.svg'
         color='bg-red-900/70 border border-red-500'
         size='size-8'
+        description='Diseño y documentación técnica de precisión para materializar tus proyectos de ingeniería.'
       />
       <p className='animation-from-bottom-to-top text-5xl text-custom-white/70'>TO</p>
       <Card
@@ -128,7 +131,8 @@ export function Services({ setActiveSection }: SectionProps) {
         icon='assets/svg/checkIcon.svg'
         color='bg-green-900/70 border border-green-500'
         size='size-5'
-        img='assets/svg/Plano-3D.svg'
+        img='assets/img/bim.png'
+        description='Modelado digital inteligente para integrar, coordinar y optimizar tus proyectos de ingeniería.'
       />
     </section>
   )

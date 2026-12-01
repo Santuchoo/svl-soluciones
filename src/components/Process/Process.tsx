@@ -9,6 +9,8 @@ interface PhaseData {
   img: string
   text: string
   videoUrl: string
+  phase: string
+  description: string
 }
 
 interface PhaseProps {
@@ -28,26 +30,34 @@ const dataBIM = [
     text: 'FJD Trion Model',
     videoUrl: 'assets/videos/fjd_trion_model_finished_optimized.mp4',
     color: 'hover:before:bg-[#ffad01]/10',
-    img: 'assets/svg/fjd-trion-model.svg'
+    img: 'assets/svg/fjd-trion-model.svg',
+    phase: 'Relevamiento',
+    description: 'Capturamos la información del entorno existente.'
   },
   {
     text: 'Recap pro',
     videoUrl: 'assets/videos/recap_finished_optimized.mp4',
     color: 'hover:before:bg-[#a80c7d]/10',
     img: 'assets/svg/recap-pro.svg',
+    phase: 'Procesamiento',
+    description: 'Transformamos los datos en información utilizable.'
   },
   {
     text: 'Revit',
     videoUrl: 'assets/videos/revit_finished_optimized.mp4',
     color: 'hover:before:bg-[#196bff]/20',
     img: 'assets/svg/revit.svg',
+    phase: 'Modelado',
+    description: 'Construimos una representación digital del proyecto.'
   },
   {
     text: 'Navisworks',
     videoUrl: 'assets/videos/navisworks_finished_optimized.mp4',
     color: 'hover:before:bg-[#196bff]/20',
     img: 'assets/svg/navisworks.svg',
-  } 
+    phase: 'Validación',
+    description: 'Verificamos la geometría y coordinamos la información.'
+  }
 ]
 
 const dataCADToBIM = [
@@ -56,23 +66,27 @@ const dataCADToBIM = [
     videoUrl: 'assets/videos/autocad_finished_optimized.mp4',
     color: 'hover:before:bg-[#e51050]/20',
     img: 'assets/svg/cad-logo.svg',
+    phase: 'Análisis',
+    description: 'Interpretamos y analizamos la documentación existente.'
   },
   {
     text: 'Revit',
     videoUrl: 'assets/videos/revit_finished_optimized.mp4',
     color: 'hover:before:bg-[#196bff]/20',
     img: 'assets/svg/revit.svg',
+    phase: 'Modelado',
+    description: 'Convertimos planos 2D en modelos BIM.'
   }
 ]
 
-function Phase({ data, index, hovered:sectionHovered }: PhaseProps) {
+function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
   const [hovered, setHovered] = useState(false)
 
-  function handleMouseEnter () {
+  function handleMouseEnter() {
     setHovered(true)
   }
 
-  function handleMouseLeave () {
+  function handleMouseLeave() {
     setHovered(false)
   }
 
@@ -97,21 +111,31 @@ function Phase({ data, index, hovered:sectionHovered }: PhaseProps) {
         ${data.color} hover:before:opacity-100
       `}
     >
-      <div className='max-w-100 h-50 rounded-3xl relative'>
+      <aside className='max-w-100 h-50 rounded-3xl relative'>
         <video src={data.videoUrl} className='size-full rounded-3xl overflow-hidden object-cover' autoPlay loop muted></video>
         <div className={`absolute top-0 rounded-3xl size-full ${!hovered && sectionHovered ? 'bg-black/70' : hovered ? '' : 'bg-black/40'} transition-colors duration-450`}>
           <p className={`flex size-full justify-center items-center text-8xl ${!hovered && sectionHovered ? 'opacity-30' : hovered ? 'opacity-0' : 'opacity-70'} transition-opacity duration-450`}>{index + 1}</p>
         </div>
-      </div>
-      <div className={`flex gap-5 items-center overflow-hidden transition-[width] duration-500 ease-in-out shrink-0 ${hovered ? 'w-max' : 'w-0'}`}>
-        <img src={data.img} alt="" className="size-20 max-w-none ml-5" />
-        <h2 className='text-4xl text-nowrap mr-5'>{data.text}</h2>
+      </aside>
+      <div>
+        <header className={`flex gap-5 items-center overflow-hidden transition-[width] duration-200 delay-200 ease-in-out shrink-0 ${hovered ? 'w-max' : 'w-0'} ml-5 mb-2`}>
+          <h3 className='text-2xl'>{data.phase}</h3>
+        </header>
+        <main className={`flex gap-5 items-center overflow-hidden transition-[width] duration-500 ease-in-out shrink-0 ${hovered ? 'w-max' : 'w-0'}`}>
+          <img src={data.img} alt="" className="size-20 max-w-none ml-5" />
+          <h2 className='text-4xl text-nowrap mr-5'>{data.text}</h2>
+        </main>
+        <footer>
+          <p className={`flex gap-5 items-center overflow-hidden transition-[width] duration-500 ease-in-out shrink-0 ${hovered ? 'w-max' : 'w-0'} text-nowrap ml-5 mt-5 opacity-60`}>
+            {data.description}
+          </p>
+        </footer>
       </div>
     </article>
   )
 }
 
-function PhasesGroup ({ data, hovered, setHovered }: PhasesGroupProps) {
+function PhasesGroup({ data, hovered, setHovered }: PhasesGroupProps) {
   return (
     <div
       className='
@@ -120,17 +144,17 @@ function PhasesGroup ({ data, hovered, setHovered }: PhasesGroupProps) {
         flex-col 2xl:flex-row
         select-none
       '
-      onMouseEnter={()=> setHovered(true)}
-      onMouseLeave={()=> setHovered(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      {data.map((obj, idx)=> {
-        return <Phase key={idx} data={obj} index={idx} hovered={hovered}/>
+      {data.map((obj, idx) => {
+        return <Phase key={idx} data={obj} index={idx} hovered={hovered} />
       })}
     </div>
   )
 }
 
-export function Process ({ setActiveSection }: SectionProps) {
+export function Process({ setActiveSection }: SectionProps) {
   const ref = useSectionView('process', setActiveSection)
   const [hovered, setHovered] = useState(false)
 
@@ -144,7 +168,7 @@ export function Process ({ setActiveSection }: SectionProps) {
         
       '
     >
-      <h2 className='animation-from-bottom-to-top flex text-custom-white/95 text-9xl 2xl:self-start 2xl:ml-25 my-10'>BIM</h2>
+      <h2 className='animation-from-bottom-to-top flex text-custom-white/95 text-9xl 2xl:self-start 2xl:ml-25 my-10'>SCAN to BIM</h2>
       <PhasesGroup
         data={dataBIM}
         hovered={hovered}

@@ -35,7 +35,7 @@ function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
                 {obj.icon}
               </span>
               <span className="a__text">{obj.text}</span>
-              <span className="material-symbols-outlined arrow">start</span>
+              <span className="material-symbols-outlined arrow sm:hidden">start</span>
             </a>
           </li>
         ))}
