@@ -28,3 +28,6 @@ regex_style.txt
 # Videos
 /public/assets/videos/*
 !/public/assets/videos/*_finished_optimized.mp4
+
+#af
+/public/assets/af/*
