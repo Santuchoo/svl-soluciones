@@ -1,19 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from "react";
 
 export function useGlow(ms: number) {
-  const [glow, setGlow] = useState(true);
-  
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setGlow(false);
+	const [glow, setGlow] = useState(true);
 
-      setTimeout(() => {
-        setGlow(true);
-      }, 100);
-    }, ms);
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setGlow(false);
 
-    return () => clearInterval(interval);
-  }, [ms]);
+			setTimeout(() => {
+				setGlow(true);
+			}, 100);
+		}, ms);
 
-  return { glow }
+		return () => clearInterval(interval);
+	}, [ms]);
+
+	return { glow };
 }

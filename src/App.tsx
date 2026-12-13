@@ -1,13 +1,14 @@
 // import servicesGlow from './assets/img/services-glow.png'
 // import xIcon from './assets/svg/x_icon.svg'
-import { useState } from 'react'
-import { Header } from './components/Header/Header.js'
-import { Home } from './components/Home/Home.js'
-import { Services } from './components/Services/Services.js'
-import { Process } from './components/Process/Process.js'
-import { AboutUs } from './components/About us/AboutUs.js'
-import { Contact } from './components/Contact/Contact.js'
-import { useBottomToTopAnimation } from './hooks/useBottomToTopAnimation.js'
+import { useState } from "react";
+import { useBottomToTopAnimation } from "./hooks/useBottomToTopAnimation.js";
+import { AboutUs } from "./layout/About us/AboutUs.js";
+import { Contact } from "./layout/Contact/Contact.js";
+import Footer from "./layout/Footer/Footer.js";
+import { Header } from "./layout/Header/Header.js";
+import { Home } from "./layout/Home/Home.js";
+import { Process } from "./layout/Process/Process.js";
+import { Services } from "./layout/Services/Services.js";
 
 //TODO: IMPROVE ANIMATIONS
 /* <section className="phase phase--cad">
@@ -289,25 +290,30 @@ import { useBottomToTopAnimation } from './hooks/useBottomToTopAnimation.js'
 </section> */
 
 function App() {
-  const [activeSection, setActiveSection] = useState('home')
-  useBottomToTopAnimation()
+	const [activeSection, setActiveSection] = useState("home");
+	useBottomToTopAnimation();
 
-  return (
-    <>
-      <Header activeSection={activeSection} />
+	return (
+		<>
+			<Header activeSection={activeSection} />
 
-      <main className='flex flex-col'>
-        <Home setActiveSection={setActiveSection} />
-        <Services setActiveSection={setActiveSection} />
-        <img src="assets/img/section-separator.png" alt="" className='animation-from-bottom-to-top -my-20 h-60 opacity-80' />
-        <Process setActiveSection={setActiveSection} />
-        <AboutUs setActiveSection={setActiveSection} />
-        <Contact setActiveSection={setActiveSection} />
-      </main>
+			<main className="flex flex-col">
+				<Home setActiveSection={setActiveSection} />
+				<Services setActiveSection={setActiveSection} />
+				<img
+					src="assets/img/section-separator.png"
+					alt=""
+					className="animation-from-bottom-to-top -my-20 h-60 opacity-80"
+				/>
+				<Process setActiveSection={setActiveSection} />
+				<AboutUs setActiveSection={setActiveSection} />
+				<Contact setActiveSection={setActiveSection} />
+				<Footer />
+			</main>
 
-      <footer></footer>
-    </>
-  )
+			<footer></footer>
+		</>
+	);
 }
 
-export default App
+export default App;

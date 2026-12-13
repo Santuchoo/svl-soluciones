@@ -1,7 +1,7 @@
-import type { Dispatch, SetStateAction } from 'react'
+import type { Dispatch, SetStateAction } from "react";
 
-export type SetActiveSection = Dispatch<SetStateAction<string>>
+export type SetActiveSection = Dispatch<SetStateAction<string>>;
 
 export interface SectionProps {
-  setActiveSection: SetActiveSection
+	setActiveSection: SetActiveSection;
 }

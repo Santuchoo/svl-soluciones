@@ -1,0 +1,178 @@
+import type { MouseEvent } from "react";
+import { useState } from "react";
+import "./services.css";
+
+import { use3DTilt } from "../../hooks/use3DTilt.js";
+import { useSectionView } from "../../hooks/useSectionView.js";
+import type { SectionProps } from "../../types";
+
+interface Position {
+	x: number;
+	y: number;
+}
+
+interface CharacteristicsProps {
+	characteristics: string[];
+	color: string;
+	icon: string;
+	position: Position | null;
+	size: string;
+}
+
+interface CardProps {
+	characteristics: string[];
+	color: string;
+	icon: string;
+	img: string;
+	size: string;
+	title: string;
+	description: string;
+}
+
+function Characteristics({
+	characteristics,
+	position,
+	color,
+	icon,
+	size,
+}: CharacteristicsProps) {
+	return (
+		<div
+			className={`absolute pointer-events-none ${position ? "" : "hidden"} rounded-3xl p-3 ${color}`}
+			style={position ? { left: position.x, top: position.y } : {}}
+		>
+			<ul className="flex flex-col w-max gap-2">
+				{characteristics.map((it, indx) => {
+					return (
+						<li
+							key={indx}
+							className="
+              flex-1 flex justify-center items-center gap-2
+              py-2 px-6 w-full
+              bg-white/20 rounded-full"
+						>
+							<img src={icon} alt="Icon" className={`${size} flex-1`} />
+							<span className="flex-4 text-nowrap">{it}</span>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	);
+}
+
+function Card({
+	title,
+	characteristics,
+	description,
+	img,
+	color,
+	icon,
+	size,
+}: CardProps) {
+	const [hover, setHover] = useState(false);
+	const [position, setPosition] = useState<Position | null>(null);
+	const {
+		ref,
+		handleMouseMove,
+		handleMouseLeave: handle3dLeave,
+	} = use3DTilt<HTMLDivElement>(3);
+
+	function handleMove(e: MouseEvent<HTMLDivElement>) {
+		if (!hover) return;
+
+		const rect = ref.current?.getBoundingClientRect();
+		if (!rect) return;
+		setPosition({
+			x: e.clientX - rect.left,
+			y: e.clientY - rect.top,
+		});
+		handleMouseMove(e);
+	}
+
+	function handleMouseEnter() {
+		setHover(true);
+	}
+
+	function handleMouseLeave() {
+		setHover(false);
+		setPosition(null);
+		handle3dLeave();
+	}
+
+	return (
+		<article className="animation-from-bottom-to-top text-custom-white cursor-none relative">
+			<div
+				ref={ref}
+				className={`card rounded-3xl min-h-150 w-100 p-2 flex flex-col gap-2 transition-transform ease-in-out not-hover:duration-500 hover:duration-75 transform-3d`}
+				onMouseEnter={handleMouseEnter}
+				onMouseLeave={handleMouseLeave}
+				onMouseMove={handleMove}
+			>
+				<header className="absolute bottom-5 left-5 z-20">
+					<h3 className="text-left text-6xl">{title}</h3>
+					<p className="opacity-70 mt-2">{description}</p>
+				</header>
+				<div className="img-container flex items-center justify-center">
+					<img src={img} className="object-cover max-h-140" />
+					<div className="absolute bottom-0 left-0 bg-linear-to-t from-black/80 to-transparent w-full h-100 z-10 rounded-3xl" />
+				</div>
+			</div>
+			<Characteristics
+				size={size}
+				icon={icon}
+				characteristics={characteristics}
+				position={position}
+				color={color}
+			/>
+		</article>
+	);
+}
+
+export function Services({ setActiveSection }: SectionProps) {
+	const ref = useSectionView("services", setActiveSection);
+
+	return (
+		<section
+			id="services"
+			className="
+        min-h-dvh w-full
+        flex items-center justify-center gap-20
+        p-5 
+        "
+			ref={ref}
+		>
+			<Card
+				title="CAD"
+				characteristics={[
+					"Baja coordinación",
+					"Gráficos sin relación",
+					"Cambios manuales",
+					"Sin base integrada",
+				]}
+				img="assets/svg/plantaCad.svg"
+				icon="assets/svg/x_icon.svg"
+				color="bg-red-900/70 border border-red-500"
+				size="size-8"
+				description="Diseño y documentación técnica de precisión para materializar tus proyectos de ingeniería."
+			/>
+			<p className="animation-from-bottom-to-top text-5xl text-custom-white/70">
+				TO
+			</p>
+			<Card
+				title="BIM"
+				characteristics={[
+					"Modelado inteligente",
+					"Coordinación automática",
+					"Cambios en tiempo real",
+					"Trabajo interdisciplinario",
+				]}
+				icon="assets/svg/checkIcon.svg"
+				color="bg-green-900/70 border border-green-500"
+				size="size-5"
+				img="assets/img/bim.png"
+				description="Modelado digital inteligente para integrar, coordinar y optimizar tus proyectos de ingeniería."
+			/>
+		</section>
+	);
+}
