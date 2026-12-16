@@ -1,67 +1,72 @@
 @import "tailwindcss";
-@import 'tailwind-animations';
+@import "tailwind-animations";
 
 .material-symbols-outlined {
-  display: revert-layer;
+	display: revert-layer;
 }
 
 @theme {
-  --color-main: #00ff66;
-  --color-custom-gray: #222;
-  --color-custom-white: #fffccf;
-  --font-main: 'Unbounded';
-  --animate-mask-reveal: mask-reveal 5s cubic-bezier(0.76, 0, 0.24, 1) both;
-  --animate-slogan-intro: slogan-intro 5s ease both;
+	--color-main: #00ff66;
+	--color-custom-gray: #222;
+	--color-custom-white: #fffccf;
+	--font-main: "Unbounded";
+	--animate-mask-reveal: mask-reveal 5s cubic-bezier(0.76, 0, 0.24, 1) both;
+	--animate-slogan-intro: slogan-intro 5s ease both;
 
-  @keyframes mask-reveal {
-    0% {
-      transform: translateY(100%);
-    }
+	@keyframes mask-reveal {
+		0% {
+			transform: translateY(100%);
+		}
 
-    15%,
-    85% {
-      transform: translateY(0);
-    }
+		15%,
+		85% {
+			transform: translateY(0);
+		}
 
-    100% {
-      transform: translateY(-100%);
-    }
-  }
+		100% {
+			transform: translateY(-100%);
+		}
+	}
 
-  @keyframes slogan-intro {
+	@keyframes slogan-intro {
+		0%,
+		8% {
+			opacity: 0;
+			transform: translateY(20px);
+		}
 
-    0%,
-    8% {
-      opacity: 0;
-      transform: translateY(20px);
-    }
+		22%,
+		85% {
+			opacity: 1;
+			transform: translateY(0);
+		}
 
-    22%,
-    85% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translateY(-100%);
-    }
-  }
+		100% {
+			opacity: 1;
+			transform: translateY(-100%);
+		}
+	}
 }
-
+@custom-variant no-hover {
+	@media (hover: none) {
+		&:not(:root) {
+			@slot;
+		}
+	}
+}
 :root {
-  --main-color: #00ff66;
-  --secondary-color: #fcffce;
-  --background-color: #1E1E1E;
-  scroll-behavior: smooth;
+	--main-color: #00ff66;
+	--secondary-color: #fcffce;
+	--background-color: #1e1e1e;
+	scroll-behavior: smooth;
 }
 
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-  background: var(--background-color);
+	background: var(--background-color);
 }
 
 /* @scope (#services) {
@@ -323,54 +328,53 @@ body {
 
 /* ANIMATIONS */
 .animation-from-bottom-to-top {
-  opacity: 0;
-  transform: translateY(4rem);
+	opacity: 0;
+	transform: translateY(4rem);
 }
 
 .animation-from-bottom-to-top.animation-visible {
-  animation: bottom-to-top 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	animation: bottom-to-top 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes bottom-to-top {
-  from {
-    opacity: 0;
-    transform: translateY(4rem);
-  }
+	from {
+		opacity: 0;
+		transform: translateY(4rem);
+	}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .animation-from-bottom-to-top,
-  .animation-from-bottom-to-top.animation-visible {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+	.animation-from-bottom-to-top,
+	.animation-from-bottom-to-top.animation-visible {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
 }
 
 @keyframes fade {
-  0% {
-    opacity: 0;
-  }
+	0% {
+		opacity: 0;
+	}
 
-  100% {
-    opacity: 1;
-  }
+	100% {
+		opacity: 1;
+	}
 }
 
 @keyframes slide-left {
-  from {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
+	from {
+		transform: translateX(-100%);
+		opacity: 0;
+	}
 
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
 }

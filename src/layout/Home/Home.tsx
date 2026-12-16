@@ -12,7 +12,7 @@ function ContactBtn() {
 
 	return (
 		<a
-			className={`contact-btn ${glow ? "glow" : ""} bg-main w-full justify-center text-[clamp(1.5rem,2.8vw,2.25rem)]`}
+			className={`contact-btn ${glow ? "glow" : ""} bg-main w-full justify-center text-[clamp(1.5rem,2.8vw,2.25rem)] no-hover:transform-none!`}
 			href="#contact"
 			ref={ref}
 			onMouseMove={handleMouseMove}
