@@ -16,8 +16,6 @@
 				flex-direction: row;
 				justify-content: space-between;
 				align-items: center;
-				margin-left: 131px;
-				margin-right: 131px;
 				margin-top: 20px;
 			}
 
@@ -185,7 +183,6 @@
 
 			/* RESPONSIVE */
 			button {
-				display: none;
 				background-color: var(--main-color);
 				border: none;
 				width: var(--button-size);
@@ -195,76 +192,12 @@
 				anchor-name: --menu-button;
 			}
 
-			@media screen and (max-width: 1200px) {
-				.menu__ul .a__icon {
-					display: none;
-				}
-
-				& ul li.active .a__icon {
-					display: inline-block;
-				}
-			}
-
-			@media screen and (max-width: 1000px) {
-				& .menu__ul .a__icon {
-					display: inline-block;
-				}
-
-				.menu__ul .a__text {
-					display: none;
-				}
-
-				& li.active .a__text {
-					display: inline-block;
-				}
-			}
-
-			@media screen and (max-width: 800px) {
-				& .menu__ul a .a__text {
-					display: none;
-				}
-			}
-
-			@media screen and (max-width: 650px) {
-				& .menu__ul a .a__text {
-					display: inline-block;
-				}
-
+			@media (width < 48rem) {
 				& {
 					--nav-gap: 0;
 				}
 
-				& ul {
-					border-radius: 0;
-					width: 100dvw;
-					height: auto;
-					position: absolute;
-					left: 0;
-					top: 100px;
-					flex-direction: column;
-					transition: opacity 0.3s ease;
-					opacity: 0;
-					pointer-events: none;
-
-					li {
-						display: flex;
-						flex-direction: row;
-						width: 100%;
-						text-align: start;
-						justify-content: center;
-						align-items: center;
-
-						a {
-							width: 100%;
-
-							span {
-								color: inherit;
-								user-select: none;
-								display: inline-block;
-							}
-						}
-					}
-
+				ul {
 					&::after,
 					&::before,
 					& ~ .hover-bubble {
@@ -283,26 +216,6 @@
 					&:not(.open) ~ .active-bubble {
 						opacity: 0;
 					}
-				}
-
-				& ul.open {
-					opacity: 1;
-					pointer-events: all;
-				}
-
-				& button {
-					display: flex;
-					justify-content: center;
-					align-items: center;
-				}
-			}
-
-			/* COMPATIBILITY */
-			@media (prefers-reduced-motion: reduce) {
-				ul,
-				.active-bubble,
-				.hover-bubble {
-					transition: none;
 				}
 			}
 		}

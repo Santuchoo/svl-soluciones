@@ -8,15 +8,52 @@ import "./aboutus.css";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 function Experience() {
+	const clients = [
+		"agd",
+		"bayer",
+		"bunge",
+		"corteva",
+		"golden-peanut",
+		"sowic",
+	];
+
+	const images = [
+		"vast-sunflower-field-bright-blue-sky.jpg",
+		"colorful-farm-fields-from-sunflower-wheat-rye-corn.jpg",
+		"farmer ipad hero 1.webp",
+		"jonpauling-windmill-8119481.jpg",
+		"peanuts-table-1024x731.jpg",
+		"workers-examining-work.jpg"
+	]
+
 	return (
 		<section className="mt-20">
 			<h3 className="text-custom-white text-6xl text-center">Experiencia</h3>
-			<article className="grid">
-				<div></div>
+			<article className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-20 mx-20 mt-5">
+				{clients.map((client, index) => (
+					<div
+						key={client}
+						className="client-card relative overflow-hidden flex items-center justify-center h-64 rounded-2xl"
+					>
+						<div
+							className="client-bg absolute inset-x-0 inset-y-[-25%] bg-cover bg-center brightness-60"
+							style={{
+								backgroundImage: `url("/assets/img/${images[index]}")`,
+							}}
+						/>
+
+						<img
+							src={`/assets/img/clients/client-${client}.png`}
+							alt={client}
+							className="relative z-10 size-50 object-contain brightness-0 invert"
+						/>
+					</div>
+				))}
 			</article>
 		</section>
 	);
 }
+
 export function AboutUs({ setActiveSection }: SectionProps) {
 	const ref = useSectionView("about-us", setActiveSection);
 
