@@ -153,7 +153,7 @@ export function Services({ setActiveSection }: SectionProps) {
 			id="services"
 			className="
         min-h-dvh w-full
-        flex items-center justify-center gap-60 flex-col xl:flex-row
+        flex items-center justify-center xl:gap-60 gap-25 flex-col xl:flex-row
         p-5" // gap-20 if the p is present
 			ref={ref}
 		>

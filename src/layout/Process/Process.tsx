@@ -6,6 +6,7 @@ import "./process.css";
 
 interface PhaseData {
 	color: string;
+	mobileColor: string;
 	img: string;
 	text: string;
 	videoUrl: string;
@@ -15,7 +16,7 @@ interface PhaseData {
 
 interface PhaseProps {
 	data: PhaseData;
-	hovered: boolean;
+	hovered?: boolean;
 	index: number;
 }
 
@@ -30,6 +31,7 @@ const dataBIM = [
 		text: "FJD Trion Model",
 		videoUrl: "assets/videos/fjd_trion_model_finished_optimized.mp4",
 		color: "hover:before:bg-[#ffad01]/10 no-hover:before:bg-[#ffad01]/10",
+		mobileColor: "bg-[#ffad01]/20",
 		img: "assets/svg/fjd-trion-model.svg",
 		phase: "Relevamiento",
 		description: "Capturamos la información del entorno existente.",
@@ -38,6 +40,7 @@ const dataBIM = [
 		text: "Recap pro",
 		videoUrl: "assets/videos/recap_finished_optimized.mp4",
 		color: "hover:before:bg-[#a80c7d]/10 no-hover:before:bg-[#a80c7d]/10",
+		mobileColor: "bg-[#a80c7d]/20",
 		img: "assets/svg/recap-pro.svg",
 		phase: "Procesamiento",
 		description: "Transformamos los datos en información utilizable.",
@@ -46,6 +49,7 @@ const dataBIM = [
 		text: "Revit",
 		videoUrl: "assets/videos/revit_finished_optimized.mp4",
 		color: "hover:before:bg-[#196bff]/20 no-hover:before:bg-[#196bff]/20",
+		mobileColor: "bg-[#196bff]/20",
 		img: "assets/svg/revit.svg",
 		phase: "Modelado",
 		description: "Construimos una representación digital del proyecto.",
@@ -54,6 +58,7 @@ const dataBIM = [
 		text: "Navisworks",
 		videoUrl: "assets/videos/navisworks_finished_optimized.mp4",
 		color: "hover:before:bg-[#196bff]/20 no-hover:before:bg-[#196bff]/20",
+		mobileColor: "bg-[#196bff]/20",
 		img: "assets/svg/navisworks.svg",
 		phase: "Validación",
 		description: "Verificamos la geometría y coordinamos la información.",
@@ -65,6 +70,7 @@ const dataCADToBIM = [
 		text: "Autocad",
 		videoUrl: "assets/videos/autocad_finished_optimized.mp4",
 		color: "hover:before:bg-[#e51050]/20 no-hover:before:bg-[#e51050]/20",
+		mobileColor: "bg-[#e51050]/20",
 		img: "assets/svg/cad-logo.svg",
 		phase: "Análisis",
 		description: "Analizamos la documentación existente.",
@@ -73,13 +79,14 @@ const dataCADToBIM = [
 		text: "Revit",
 		videoUrl: "assets/videos/revit_finished_optimized.mp4",
 		color: "hover:before:bg-[#196bff]/20 no-hover:before:bg-[#196bff]/20",
+		mobileColor: "bg-[#196bff]/20",
 		img: "assets/svg/revit.svg",
 		phase: "Modelado",
 		description: "Convertimos planos 2D en modelos BIM.",
 	},
 ];
 
-function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
+function DesktopPhase({ data, index, hovered: sectionHovered }: PhaseProps) {
 	const [hovered, setHovered] = useState(false);
 
 	function handleMouseEnter() {
@@ -96,7 +103,7 @@ function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
 			onMouseLeave={handleMouseLeave}
 			className={`
 				phase animation-from-bottom-to-top
-				relative rounded-3xl text-white
+				relative rounded-3xl text-custom-white
 				flex items-center shrink 2xl:self-stretch no-hover:self-center
 				w-max max-w-full
 
@@ -172,7 +179,7 @@ function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
 						no-hover:w-max no-hover:transition-none
 					`}
 				>
-					<img src={data.img} alt="" className="size-20 max-w-none ml-5" />
+					<img src={data.img} alt={`${data.text} image`} className="size-20 max-w-none ml-5" />
 					<h2 className="text-4xl text-nowrap mr-5">{data.text}</h2>
 				</main>
 
@@ -191,6 +198,49 @@ function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
 				</footer>
 			</div>
 		</article>
+	);
+}
+
+function MobilePhase({ data, index }: PhaseProps) {
+	return (
+		<article className={`rounded-3xl flex flex-col items-center gap-5 ${data.mobileColor}`}>
+			<video
+				src={data.videoUrl}
+				className="size-full rounded-3xl overflow-hidden object-cover"
+				autoPlay
+				loop
+				muted
+			/>
+			<main className="px-4 self-start">
+				<div className="flex gap-5">
+					<header className="flex items-center">
+						<h3 className="text-custom-white text-[clamp(1.5rem,4vw,2.5rem)] text-nowrap">{index + 1}. {data.phase}</h3>
+					</header>
+					<main className="flex items-center gap-[clamp(0.5rem,2vw,1.25rem)] shrink-2">
+						<img src={data.img} alt={`${data.text} image`} className="size-[clamp(2rem,6vw,4.5rem)] max-w-none m-0 rounded-full" />
+						<h3 className="text-[clamp(1.25rem,3vw,1.875rem)] text-custom-white">{data.text}</h3>
+					</main>
+				</div>
+				<footer className="mt-2 mb-5">
+					<p className="text-custom-white opacity-40 text-[clamp(1rem,2.5vw,1.25rem)]">{data.description}</p>
+				</footer>
+			</main>
+		</article>
+	)
+}
+
+function Phase({ data, index, hovered: sectionHovered }: PhaseProps) {
+
+	return (
+		<>
+			<div className="lg:contents hidden max-w-dvw">
+				<DesktopPhase data={data} index={index} hovered={sectionHovered} />
+			</div>
+
+			<div className="lg:hidden flex">
+				<MobilePhase data={data} index={index} />
+			</div>
+		</>
 	);
 }
 
