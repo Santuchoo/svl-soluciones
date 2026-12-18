@@ -44,6 +44,7 @@ function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
 					<li
 						key={index}
 						className={`menu__li ${activeSection === obj.id ? "active" : ""}`}
+						title={obj.text}
 					>
 						<a href={`#${obj.id}`} className="menu__a contact-btn">
 							<span className="material-symbols-outlined a__icon inline-block xl:hidden 2xl:inline-block group-[.active]:inline-block">
@@ -91,7 +92,7 @@ export function Header({ activeSection }: HeaderProps) {
 	return (
 		<header id="header">
 			<nav className="menu mx-[clamp(16px,calc(8vw-16px),131px)]">
-				<div className="logo-container">
+				<a className="logo-container" href="#home">
 					<img
 						src="assets/img/logo.png"
 						alt="Svl Soluciones logo"
@@ -101,7 +102,7 @@ export function Header({ activeSection }: HeaderProps) {
 						<span>SVL</span>
 						<span className="text-custom-white">simplemente soluciones.</span>
 					</div>
-				</div>
+				</a>
 
 				<div className="navbar-container">
 					<Menu

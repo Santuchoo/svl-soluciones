@@ -112,13 +112,13 @@ function Card({
 				onMouseMove={handleMove}
 			>
 				<div className="img-container flex items-center justify-center">
-					<img src={img} className="object-cover max-h-140" />
+					<img src={img} className="object-cover max-h-140" alt={`${title} image`} />
 					<div className="absolute bottom-0 left-0 bg-linear-to-t from-black/80 to-transparent w-full h-100 z-10 rounded-3xl" />
 				</div>
 
 				<div className="absolute bottom-0 left-0 px-3 z-20 mb-3">
 					<header className="z-20">
-						<h3 className="text-left text-6xl no-hover:text-5xl">{title}</h3>
+						<h2 className="text-left text-6xl no-hover:text-5xl">{title}</h2>
 						<p className="opacity-70 mt-2 no-hover:text-sm ">{description}</p>
 					</header>
 
@@ -126,7 +126,7 @@ function Card({
 						<ul className="flex flex-col text-sm font-normal opacity-80">
 							{characteristics.map((it, indx) => (
 								<li key={indx} className="flex gap-2 items-center">
-									<img src={icon} alt="X icon" className="size-4 shrink-0" />
+									<img src={icon} alt="Icon" className="size-4 shrink-0" />
 									<span>{it}</span>
 								</li>
 							))}
@@ -153,8 +153,8 @@ export function Services({ setActiveSection }: SectionProps) {
 			id="services"
 			className="
         min-h-dvh w-full
-        flex items-center justify-center gap-20 flex-col xl:flex-row
-        p-5"
+        flex items-center justify-center gap-60 flex-col xl:flex-row
+        p-5" // gap-20 if the p is present
 			ref={ref}
 		>
 			<Card
@@ -171,9 +171,9 @@ export function Services({ setActiveSection }: SectionProps) {
 				size="size-8"
 				description="Diseño y documentación técnica de precisión para materializar tus proyectos de ingeniería."
 			/>
-			<p className="animation-from-bottom-to-top text-5xl text-custom-white/70">
+			{/* <p className="animation-from-bottom-to-top text-5xl text-custom-white/70">
 				TO
-			</p>
+			</p> */}
 			<Card
 				title="BIM"
 				characteristics={[
