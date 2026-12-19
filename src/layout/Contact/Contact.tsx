@@ -35,20 +35,20 @@ interface BaseFieldProps {
 type FieldProps = BaseFieldProps &
 	(
 		| {
-				htmlElement: "input";
-				type?: HTMLInputTypeAttribute;
-				placeholder?: string;
-				autoComplete?: string;
-		  }
+			htmlElement: "input";
+			type?: HTMLInputTypeAttribute;
+			placeholder?: string;
+			autoComplete?: string;
+		}
 		| {
-				htmlElement: "select";
-				options: readonly string[];
-		  }
+			htmlElement: "select";
+			options: readonly string[];
+		}
 		| {
-				htmlElement: "textarea";
-				placeholder?: string;
-				autoComplete?: string;
-		  }
+			htmlElement: "textarea";
+			placeholder?: string;
+			autoComplete?: string;
+		}
 	);
 
 function validateField(element: FieldElement): string {
@@ -229,13 +229,13 @@ export function Contact({ setActiveSection }: SectionProps) {
 			ref={ref}
 			className="
         flex flex-col justify-center items-center
-        min-h-dvh relative px-5
+        min-h-dvh relative px-5 gap-[clamp(0.75rem,2vw,1.75rem)]
       "
 		>
 			<h2
 				className="
         animation-from-bottom-to-top
-        text-custom-white text-7xl my-7
+        text-custom-white text-[clamp(2.5rem,5vw,4.5rem)]
       "
 			>
 				¿Estás listo?
@@ -254,7 +254,8 @@ export function Contact({ setActiveSection }: SectionProps) {
 					<div
 						className="
             grid
-            grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]
+            md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]
+						grid-cols-[minmax(0,1.5fr)]
             gap-[2.5cqw]
           "
 					>
