@@ -26,11 +26,11 @@ function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
 		<>
 			<ul
 				className={`menu__ul 
-					max-md:rounded-none
-					max-md:w-dvw
+					max-md:rounded-3xl
+					max-md:w-[calc(100%-3rem)]
+					max-md:left-6
 					max-md:absolute
-					max-md:left-0
-					max-md:top-25
+					max-md:top-30
 					max-md:flex-col
 					max-md:transition-opacity
 					max-md:duration-300
@@ -63,8 +63,25 @@ function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
                   <li className="menu__li"><a href="#about-us" className="menu__a"><span className="material-symbols-outlined a__icon">person_pin</span><span className="a__text">Nosotros</span><span className="material-symbols-outlined arrow">start</span></a></li>
                   <li className="menu__li"><a href="#contact" className="menu__a"><span className="material-symbols-outlined a__icon">chat</span><span className="a__text">Contacto</span><span className="material-symbols-outlined arrow">start</span></a></li> */}
 			</ul>
-			<button id="menu-button" onClick={handleBurgerMenuClick} className="flex md:hidden items-center justify-center">
-				<span className="material-symbols-outlined">menu</span>
+			<button
+				id="menu-button"
+				onClick={handleBurgerMenuClick}
+				aria-expanded={menuOpen}
+				aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+				className="flex md:hidden items-center justify-center flex-col gap-1.25"
+			>
+				<span
+					className={`w-6 h-0.5 bg-[#003d0a] rounded-full transition-transform duration-350 motion-reduce:transition-none
+            ${menuOpen ? "translate-y-1.75 rotate-45" : ""}`}
+				/>
+				<span
+					className={`w-6 h-0.5 bg-[#003d0a] rounded-full transition-all duration-350 motion-reduce:transition-none
+            ${menuOpen ? "opacity-0 scale-x-0" : ""}`}
+				/>
+				<span
+					className={`w-6 h-0.5 bg-[#003d0a] rounded-full transition-transform duration-350 motion-reduce:transition-none
+            ${menuOpen ? "-translate-y-1.75 -rotate-45" : ""}`}
+				/>
 			</button>
 
 			<div className="hover-bubble"></div>

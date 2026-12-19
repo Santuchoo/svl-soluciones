@@ -203,7 +203,7 @@ function DesktopPhase({ data, index, hovered: sectionHovered }: PhaseProps) {
 
 function MobilePhase({ data, index }: PhaseProps) {
 	return (
-		<article className={`rounded-3xl flex flex-col items-center gap-5 ${data.mobileColor}`}>
+		<article className={`rounded-3xl flex flex-col items-center gap-5 ${data.mobileColor} shrink`}>
 			<video
 				src={data.videoUrl}
 				className="size-full rounded-3xl overflow-hidden object-cover"
