@@ -48,8 +48,10 @@
 	}
 }
 @custom-variant no-hover {
-	&:not(:root) {
-		@slot;
+	@media (hover: none) {
+		&:not(:root) {
+			@slot;
+		}
 	}
 }
 
