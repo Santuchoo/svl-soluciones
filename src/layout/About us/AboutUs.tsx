@@ -27,7 +27,7 @@ function Experience() {
 	]
 
 	return (
-		<section className="mt-20">
+		<section className="mt-[clamp(5rem,calc(1000px-100dvh),30rem)]">
 			<h2 className="text-custom-white text-[clamp(2.5rem,6vw,6rem)] text-center">
 				Experiencia
 			</h2>
@@ -84,7 +84,7 @@ export function AboutUs({ setActiveSection }: SectionProps) {
 				end: "bottom bottom",
 				pin: ".progress-container",
 				pinSpacing: false,
-				scrub: true,
+				scrub: true
 			},
 		});
 
@@ -100,43 +100,43 @@ export function AboutUs({ setActiveSection }: SectionProps) {
 			<section
 				id="about-us"
 				ref={ref}
-				className="min-h-[200dvh] relative flex justify-center pt-40"
+				className="min-h-[200dvh] relative flex justify-center mt-40 md:mt-0 md:pt-40"
 			>
-				<div className="progress-container relative h-[calc(100dvh-10rem)] w-3">
+				<div className="progress-container relative h-dvh md:h-[calc(100dvh-10rem)] w-3">
 					<div className="progress-line bg-main w-full rounded-full absolute top-0 z-10" />
 					<div className="bg-gray-500 w-full rounded-full absolute inset-y-0 z-0" />
 				</div>
 
-				<div className="glass absolute right-70 p-10 rounded-3xl animation-bottom-to-top animation-from-bottom-to-top">
-					<span className="text-5xl text-custom-white  text-balance">
+				<div className="glass absolute md:right-[calc(50%+clamp(1.5rem,8vw,12rem))] p-[clamp(1rem,2.5vw,2.5rem)] rounded-3xl animation-bottom-to-top animation-from-bottom-to-top">
+					<span className="text-[clamp(1.5rem,3vw,3rem)] text-custom-white  text-balance">
 						Transformamos
 						<br /> <span className="text-main">información</span>
 						<br /> en ingeniería.
 					</span>
 				</div>
-				<div className="glass absolute left-70 mt-100 p-10 rounded-3xl animation-from-bottom-to-top">
-					<span className="text-5xl text-custom-white  text-balance">
+				<div className="glass absolute md:left-[calc(50%+clamp(1.5rem,8vw,12rem))] mt-[clamp(12.5rem,40dvh,25rem)] p-[clamp(1rem,2.5vw,2.5rem)] rounded-3xl animation-from-bottom-to-top">
+					<span className="text-[clamp(1.5rem,3vw,3rem)] text-custom-white  text-balance">
 						Comprender
 						<br />
 						para <span className="text-main">resolver.</span>
 					</span>
 				</div>
-				<div className="glass absolute right-70 mt-200 p-10 rounded-3xl animation-from-bottom-to-top">
-					<span className="text-5xl text-custom-white  text-balance">
+				<div className="glass absolute md:right-[calc(50%+clamp(1.5rem,8vw,12rem))] mt-[clamp(25rem,80dvh,50rem)] p-[clamp(1rem,2.5vw,2.5rem)] rounded-3xl animation-from-bottom-to-top">
+					<span className="text-[clamp(1.5rem,3vw,3rem)] text-custom-white  text-balance">
 						Cada <span className="text-main">detalle</span> <br />
 						tiene un <br />
 						propósito.
 					</span>
 				</div>
-				<div className="glass absolute left-70 mt-300 p-10 rounded-3xl animation-from-bottom-to-top">
-					<span className="text-5xl text-custom-white  text-balance">
+				<div className="glass absolute md:left-[calc(50%+clamp(1.5rem,8vw,12rem))] 	mt-[clamp(37.5rem,120dvh,75rem)] p-[clamp(1rem,2.5vw,2.5rem)] rounded-3xl animation-from-bottom-to-top">
+					<span className="text-[clamp(1.5rem,3vw,3rem)] text-custom-white  text-balance">
 						Conectamos <br />
 						<span className="text-main">tecnología</span>
 						<br /> y conocimiento.
 					</span>
 				</div>
-				<div className="glass absolute right-70 mt-400 p-10 rounded-3xl animation-from-bottom-to-top">
-					<span className="text-5xl text-custom-white  text-balance">
+				<div className="glass absolute md:right-[calc(50%+clamp(1.5rem,8vw,12rem))] mt-[clamp(50rem,160dvh,100rem)] p-[clamp(1rem,2.5vw,2.5rem)] rounded-3xl animation-from-bottom-to-top">
+					<span className="text-[clamp(1.5rem,3vw,3rem)] text-custom-white  text-balance">
 						Del problema <br />
 						al <span className="text-main">resultado</span>
 					</span>
