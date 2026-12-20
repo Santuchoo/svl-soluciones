@@ -7,6 +7,7 @@ import "./aboutus.css";
 
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
+
 function Experience() {
 	const clients = [
 		"agd",
@@ -28,7 +29,7 @@ function Experience() {
 
 	return (
 		<section className="mt-[clamp(5rem,calc(1000px-100dvh),30rem)]">
-			<h2 className="text-custom-white text-[clamp(2.5rem,6vw,6rem)] text-center">
+			<h2 className="text-custom-white text-[clamp(2.5rem,6vw,6rem)] text-center animation-from-bottom-to-top">
 				Experiencia
 			</h2>
 
@@ -40,7 +41,8 @@ function Experience() {
 					return (
 						<div
 							key={client}
-							className="client-card relative overflow-hidden flex items-center justify-center h-64 rounded-2xl"
+							className="client-card relative overflow-hidden flex items-center justify-center h-64 rounded-2xl animation-from-bottom-to-top"
+							style={{ animationDelay: `${index * 75}ms` }}
 						>
 							<picture className="client-bg absolute inset-x-0 inset-y-[-25%] brightness-60">
 								<source

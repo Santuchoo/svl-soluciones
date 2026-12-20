@@ -300,7 +300,7 @@ export function Contact({ setActiveSection }: SectionProps) {
 					<input
 						type="submit"
 						className="
-              bg-green-400
+              bg-main
               rounded-[3cqw]
               text-[4cqw]
               leading-tight
