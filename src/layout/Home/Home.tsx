@@ -1,6 +1,7 @@
 import { use3DTilt } from "../../hooks/use3DTilt.js";
 import { useGlow } from "../../hooks/useGlow.js";
 import "./home.css";
+import { ArrowDownIcon, ArrowOutwardIcon } from "../../components/Icons.js";
 import { useHomeDescription } from "../../hooks/useHomeDescription.js";
 import { useSectionView } from "../../hooks/useSectionView.js";
 import type { SectionProps } from "../../types.js";
@@ -19,7 +20,7 @@ function ContactBtn() {
 			onMouseLeave={handleMouseLeave}
 		>
 			Contacto
-			<span className="material-symbols-outlined icon">arrow_outward</span>
+			<ArrowOutwardIcon />
 		</a>
 	);
 }
@@ -33,6 +34,7 @@ export function Home({ setActiveSection }: SectionProps) {
 			<img
 				src="assets/img/home-gradient.png"
 				className="gradient"
+				fetchPriority="high"
 				alt="círculo gradiente con tonos verde"
 			/>
 			<div className="content px-[clamp(10px,7vw,131px)] max-xl:w-full gap-[clamp(20px,2.9vw,37px)] bottom-[clamp(120px,10.5vw,200px)] md:bottom-50">
@@ -62,8 +64,8 @@ export function Home({ setActiveSection }: SectionProps) {
 					</div>
 				</footer>
 			</div>
-			<a className="home-arrow material-symbols-outlined" href="#services">
-				keyboard_arrow_down
+			<a className="home-arrow" href="#services" aria-label="Go down button">
+				<ArrowDownIcon />
 			</a>
 		</section>
 	);

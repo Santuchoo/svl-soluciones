@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { LocationIcon, MailIcon } from "../../components/Icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -27,7 +28,12 @@ function FooterCard({
 					<li key={index} className="flex items-center gap-2">
 						{icons?.[index]}
 						{anchors?.[index] ? (
-							<a href={anchors[index]} className="hover:underline" target={targetBlank?.[index] ? "_blank" : "_self"} rel="noopener noreferrer">
+							<a
+								href={anchors[index]}
+								className="hover:underline"
+								target={targetBlank?.[index] ? "_blank" : "_self"}
+								rel="noopener noreferrer"
+							>
 								{item}
 							</a>
 						) : (
@@ -83,22 +89,23 @@ function Footer() {
 					from: "random",
 					amount: 1,
 				},
-			}).fromTo(
-				"#footer h3",
-				{
-					opacity: 0,
-					filter: "blur(10px)",
-					y: 8,
-				},
-				{
-					opacity: 1,
-					filter: "blur(0px)",
-					y: 0,
-					duration: 0.6,
-					ease: "power2.out",
-				},
-				">-=0.67",
-			)
+			})
+				.fromTo(
+					"#footer h3",
+					{
+						opacity: 0,
+						filter: "blur(10px)",
+						y: 8,
+					},
+					{
+						opacity: 1,
+						filter: "blur(0px)",
+						y: 0,
+						duration: 0.6,
+						ease: "power2.out",
+					},
+					">-=0.67",
+				)
 				.fromTo(
 					"#footerAside h4, #footerAside li",
 					{
@@ -162,21 +169,15 @@ function Footer() {
 					<FooterCard
 						title="Contacto"
 						icons={[
-							<span className="material-symbols-outlined">mail</span>,
-							<span className="material-symbols-outlined">location_on</span>,
+							<MailIcon />,
+							<LocationIcon />,
 						]}
-						items={[
-							"contacto@svlsoluciones.com.ar",
-							"Pergamino, Argentina",
-						]}
+						items={["contacto@svlsoluciones.com.ar", "Pergamino, Argentina"]}
 						anchors={[
 							"mailto:contacto@svlsoluciones.com.ar",
 							"https://www.google.com/maps/place/Pergamino,+Buenos+Aires+Province/@-33.8935656,-60.606629,13z/data=!3m1!4b1!4m6!3m5!1s0x95b84aad3ef60a31:0x481ac3277962e9c5!8m2!3d-33.8912831!4d-60.5745999!16zL20vMDcxbjUz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
 						]}
-						targetBlank={[
-							false,
-							true
-						]}
+						targetBlank={[false, true]}
 					/>
 				</aside>
 			</div>

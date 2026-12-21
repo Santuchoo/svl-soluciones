@@ -1,10 +1,6 @@
 @import "tailwindcss";
 @import "tailwind-animations";
 
-.material-symbols-outlined {
-	display: revert-layer;
-}
-
 @theme {
 	--color-main: #00ff66;
 	--color-custom-gray: #222;
