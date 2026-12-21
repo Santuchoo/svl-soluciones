@@ -43,8 +43,8 @@ function FooterCard({
 function Footer() {
 	const footerRef = useRef<HTMLElement>(null);
 	const [cols, setCols] = useState(0);
+	const [rows, setRows] = useState(0);
 
-	const rows = 6;
 	const boxSize = 20;
 	const gap = 20;
 
@@ -54,9 +54,10 @@ function Footer() {
 		if (!footer) return;
 
 		const observer = new ResizeObserver(([entry]) => {
-			const width = entry.contentRect.width;
+			const { width, height } = entry.contentRect;
 
 			setCols(Math.floor((width + gap) / (boxSize + gap)));
+			setRows(Math.floor((height + gap) / (boxSize + gap)));
 		});
 
 		observer.observe(footer);
@@ -66,6 +67,7 @@ function Footer() {
 
 	useGSAP(
 		() => {
+			if (!cols || !rows) return;
 			const tl = gsap.timeline({
 				scrollTrigger: {
 					trigger: footerRef.current,
@@ -118,7 +120,7 @@ function Footer() {
 				);
 		},
 		{
-			dependencies: [cols],
+			dependencies: [cols, rows],
 			revertOnUpdate: true,
 		},
 	);
@@ -127,14 +129,16 @@ function Footer() {
 		<footer
 			ref={footerRef}
 			id="footer"
-			className="flex items-center overflow-hidden relative"
-			style={{ minHeight: rows * boxSize + (rows - 1) * gap }}
+			className="flex items-center overflow-hidden relative min-h-55"
 		>
-			<div className="mx-20 text-custom-white flex w-full items-center gap-20">
-				<h3 className="text-[10rem] font-bold text-main relative z-10 opacity-0">
+			<div className="mx-[clamp(1.25rem,4vw,5rem)] text-custom-white flex flex-col xl:flex-row w-full items-center gap-10 xl:gap-20 py-10">
+				<h3 className="text-[clamp(4rem,12vw,10rem)] font-bold text-main relative z-10 opacity-0">
 					SVL
 				</h3>
-				<aside className="flex justify-around flex-1" id="footerAside">
+				<aside
+					className="flex flex-col md:flex-row md:justify-around flex-1 w-full gap-10"
+					id="footerAside"
+				>
 					<FooterCard
 						title="Servicios"
 						items={[
@@ -177,10 +181,10 @@ function Footer() {
 				</aside>
 			</div>
 			<div
-				className="grid gap-5 absolute inset-0 place-content-center"
+				className="grid gap-5 absolute inset-0 place-content-center pointer-events-none"
 				style={{
 					gridTemplateColumns: `repeat(${Math.max(1, cols)}, ${boxSize}px)`,
-					gridTemplateRows: `repeat(${rows}, ${boxSize}px)`,
+					gridTemplateRows: `repeat(${Math.max(1, rows)}, ${boxSize}px)`,
 				}}
 			>
 				{Array.from({ length: rows * cols }, (_, index) => (

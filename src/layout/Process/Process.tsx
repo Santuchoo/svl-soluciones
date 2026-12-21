@@ -203,16 +203,19 @@ function DesktopPhase({ data, index, hovered: sectionHovered }: PhaseProps) {
 
 function MobilePhase({ data, index }: PhaseProps) {
 	return (
-		<article className={`rounded-3xl flex flex-col items-center gap-5 ${data.mobileColor} shrink`}>
+		<article className={`rounded-3xl flex flex-col items-center gap-5 ${data.mobileColor} shrink animation-from-bottom-to-top`}>
 			<video
 				src={data.videoUrl}
-				className="size-full rounded-3xl overflow-hidden object-cover"
+				className="size-full rounded-3xl overflow-hidden object-cover pointer-events-none"
 				autoPlay
 				loop
 				muted
+				playsInline
+				disablePictureInPicture
+				disableRemotePlayback
 			/>
 			<main className="px-4 self-start">
-				<div className="flex gap-5">
+				<div className="flex gap-5 flex-wrap items-center">
 					<header className="flex items-center">
 						<h3 className="text-custom-white text-[clamp(1.5rem,4vw,2.5rem)] text-nowrap">{index + 1}. {data.phase}</h3>
 					</header>

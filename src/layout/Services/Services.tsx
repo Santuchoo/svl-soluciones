@@ -103,10 +103,10 @@ function Card({
 	}
 
 	return (
-		<article className="animation-from-bottom-to-top text-custom-white cursor-none no-hover:cursor-auto relative">
+		<article className="animation-from-bottom-to-top text-custom-white cursor-none no-hover:cursor-auto relative w-full max-w-100 min-w-0">
 			<div
 				ref={ref}
-				className={`card no-hover:transform-none! relative rounded-3xl min-h-150 w-100 p-2 flex flex-col gap-2 transition-transform ease-in-out not-hover:duration-500 hover:duration-75 transform-3d`}
+				className="card no-hover:transform-none! relative rounded-3xl min-h-150 w-full p-2 flex flex-col gap-2 transition-transform ease-in-out not-hover:duration-500 hover:duration-75 transform-3d"
 				onMouseEnter={handleMouseEnter}
 				onMouseLeave={handleMouseLeave}
 				onMouseMove={handleMove}

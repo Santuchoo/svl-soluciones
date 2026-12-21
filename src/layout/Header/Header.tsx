@@ -107,30 +107,40 @@ export function Header({ activeSection }: HeaderProps) {
 	}
 
 	return (
-		<header id="header">
-			<nav className="menu mx-[clamp(16px,calc(8vw-16px),131px)]">
-				<a className="logo-container" href="#home">
-					<img
-						src="assets/img/logo.png"
-						alt="Svl Soluciones logo"
-						className="text-custom-white"
-					/>
-					<div className="text-container">
-						<span>SVL</span>
-						<span className="text-custom-white">simplemente soluciones.</span>
-					</div>
-				</a>
+		<>
+			{menuOpen && (
+				<div
+					className="fixed inset-0 z-99 md:hidden"
+					onClick={() => setMenuOpen(false)}
+					aria-hidden="true"
+				/>
+			)}
 
-				<div className="navbar-container">
-					<Menu
-						activeItem={activeItem}
-						menuOpen={menuOpen}
-						handleMenuClick={handleMenuClick}
-						handleBurgerMenuClick={handleBurgerMenuClick}
-						activeSection={activeSection}
-					/>
-				</div>
-			</nav>
-		</header>
+			<header id="header">
+				<nav className="menu mx-[clamp(16px,calc(8vw-16px),131px)]">
+					<a className="logo-container" href="#home">
+						<img
+							src="assets/img/logo.png"
+							alt="Svl Soluciones logo"
+							className="text-custom-white"
+						/>
+						<div className="text-container">
+							<span>SVL</span>
+							<span className="text-custom-white">simplemente soluciones.</span>
+						</div>
+					</a>
+
+					<div className="navbar-container">
+						<Menu
+							activeItem={activeItem}
+							menuOpen={menuOpen}
+							handleMenuClick={handleMenuClick}
+							handleBurgerMenuClick={handleBurgerMenuClick}
+							activeSection={activeSection}
+						/>
+					</div>
+				</nav>
+			</header>
+		</>
 	);
 }
