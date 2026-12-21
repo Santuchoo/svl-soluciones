@@ -290,30 +290,30 @@ import { Services } from "./layout/Services/Services.js";
 </section> */
 
 function App() {
-	const [activeSection, setActiveSection] = useState("home");
-	useBottomToTopAnimation();
+  const [activeSection, setActiveSection] = useState("home");
+  useBottomToTopAnimation();
 
-	return (
-		<>
-			<Header activeSection={activeSection} />
+  return (
+    <>
+      <Header activeSection={activeSection} />
 
-			<main className="flex flex-col">
-				<Home setActiveSection={setActiveSection} />
-				<Services setActiveSection={setActiveSection} />
-				<img
-					src="assets/img/section-separator.png"
-					alt=""
-					className="animation-from-bottom-to-top -my-20 h-60 opacity-80"
-				/>
-				<Process setActiveSection={setActiveSection} />
-				<AboutUs setActiveSection={setActiveSection} />
-				<Contact setActiveSection={setActiveSection} />
-				<Footer />
-			</main>
+      <main className="flex flex-col">
+        <Home setActiveSection={setActiveSection} />
+        <Services setActiveSection={setActiveSection} />
+        <img
+          src="assets/img/section-separator.png"
+          alt=""
+          className="animation-from-bottom-to-top my-20 w-full h-auto opacity-80"
+        />
+        <Process setActiveSection={setActiveSection} />
+        <AboutUs setActiveSection={setActiveSection} />
+        <Contact setActiveSection={setActiveSection} />
+        <Footer />
+      </main>
 
-			<footer></footer>
-		</>
-	);
+      <footer></footer>
+    </>
+  );
 }
 
 export default App;
