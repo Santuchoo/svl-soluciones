@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSectionView } from "../../hooks/useSectionView.js";
 import type { SectionProps } from "../../types.js";
 import "./aboutus.css";
+import { useEffect } from "react";
 
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
@@ -78,6 +79,26 @@ function Experience() {
 export function AboutUs({ setActiveSection }: SectionProps) {
 	const ref = useSectionView("about-us", setActiveSection);
 
+
+	useEffect(() => {
+		let frame: number;
+
+		const observer = new ResizeObserver(() => {
+			cancelAnimationFrame(frame);
+
+			frame = requestAnimationFrame(() => {
+				ScrollTrigger.refresh();
+			});
+		});
+
+		observer.observe(document.body);
+
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(frame);
+		};
+	}, []);
+
 	useGSAP(() => {
 		const tl = gsap.timeline({
 			scrollTrigger: {
@@ -95,6 +116,10 @@ export function AboutUs({ setActiveSection }: SectionProps) {
 			{ height: "0%" },
 			{ height: "100%", ease: "none" },
 		);
+
+		document.fonts.ready.then(() => {
+			ScrollTrigger.refresh();
+		});
 	});
 
 	return (
