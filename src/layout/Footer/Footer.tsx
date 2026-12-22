@@ -3,7 +3,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { LocationIcon, MailIcon } from "../../components/Icons";
+import {
+	CallIcon,
+	LocationIcon,
+	MailIcon
+} from "../../components/Icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -168,14 +172,12 @@ function Footer() {
 					/>
 					<FooterCard
 						title="Contacto"
-						icons={[
-							<MailIcon />,
-							<LocationIcon />,
-						]}
-						items={["contacto@svlsoluciones.com.ar", "Pergamino, Argentina"]}
+						icons={[<MailIcon />, <LocationIcon />, <CallIcon />]}
+						items={["contacto@svlsoluciones.com.ar", "Pergamino, Argentina", "+54 2477 46-8901"]}
 						anchors={[
 							"mailto:contacto@svlsoluciones.com.ar",
 							"https://www.google.com/maps/place/Pergamino,+Buenos+Aires+Province/@-33.8935656,-60.606629,13z/data=!3m1!4b1!4m6!3m5!1s0x95b84aad3ef60a31:0x481ac3277962e9c5!8m2!3d-33.8912831!4d-60.5745999!16zL20vMDcxbjUz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+							"tel:+542477468901"
 						]}
 						targetBlank={[false, true]}
 					/>

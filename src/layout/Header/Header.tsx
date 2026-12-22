@@ -65,7 +65,6 @@ function Menu({ handleBurgerMenuClick, menuOpen, activeSection }: MenuProps) {
 						</a>
 					</li>
 				))}
-
 			</ul>
 			<button
 				id="menu-button"
@@ -124,7 +123,7 @@ export function Header({ activeSection }: HeaderProps) {
 				<nav className="menu mx-[clamp(16px,calc(8vw-16px),131px)]">
 					<a className="logo-container" href="#home">
 						<img
-							src="assets/img/logo.png"
+							src="assets/img/logo_new.png"
 							alt="Svl Soluciones logo"
 							className="text-custom-white"
 						/>
