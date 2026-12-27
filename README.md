@@ -2,7 +2,8 @@
 
 Corporate website for **SVL Soluciones — Ingeniería Integral y Documentación Técnica**, specializing in engineering solutions, BIM modeling, CAD documentation, and the digitalization of industrial facilities.
 
-**Live demo:** [svlsoluciones.netlify.app](https://svlsoluciones.netlify.app)
+**Production:** [svlsoluciones.com.ar](https://svlsoluciones.com.ar)
+**Development preview:** [svl-soluciones.pages.dev](https://svl-soluciones.pages.dev/)
 
 ## Overview
 
