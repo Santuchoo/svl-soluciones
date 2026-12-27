@@ -99,6 +99,8 @@ The website is hosted on Hostinger and accessible through the official SVL Soluc
 
 ## License
 
-© 2026 SVL Soluciones. All rights reserved.
+Copyright © 2026 SVL Soluciones. All rights reserved.
 
-Company branding, technical documentation, and proprietary assets may not be reproduced or redistributed without permission.
+This repository is publicly available for portfolio and
+demonstration purposes. No license is granted to reproduce,
+modify, or redistribute its contents.
